@@ -3,7 +3,7 @@
   "description": "竖屏重要内容的保守工作区，坐标为 [左, 上, 右, 下]。背景可铺满。各平台界面会随设备、文案和版本变化，发布前须实机复核。",
   "profiles": {
     "douyin": {"name": "抖音", "rect": [175, 340, 845, 1380]},
-    "xiaohongshu": {"name": "小红书", "rect": [160, 280, 845, 1450]},
+    "xiaohongshu": {"name": "小红书", "view": "fullscreen-note-bottom-actions", "rect": [125, 245, 955, 1460]},
     "kuaishou": {"name": "快手", "rect": [170, 320, 850, 1380]},
     "wechat-channels": {"name": "微信视频号", "rect": [170, 310, 855, 1370]},
     "bilibili": {"name": "哔哩哔哩", "rect": [135, 240, 910, 1480]},

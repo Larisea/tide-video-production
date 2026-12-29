@@ -8,6 +8,30 @@
 
 > 本仓库提供制作规范、参考文档和工作区检查脚本。模型权重、个人参考音、品牌素材、视频工程及剪映账号需要在制作环境中单独配置。
 
+## 潮序片头片尾与 LOGO 示例
+
+以下图片取自 Three.js 原版片头片尾，展示磁带、播放键、品牌底图、主题封面和片尾互动。图中封面为示例占位内容。示例图不含音频。
+
+### 片头分镜
+
+![潮序 TIDE 片头分镜](examples/tide-bookends/intro-storyboard.png)
+
+[播放键细节](examples/tide-bookends/intro-detail.png)
+
+### 片尾分镜
+
+![潮序 TIDE 片尾分镜](examples/tide-bookends/outro-storyboard.png)
+
+[互动按键细节](examples/tide-bookends/outro-detail.png)
+
+### 品牌字标
+
+![潮序 TIDE 字标示例](examples/tide-bookends/logo-guide.png)
+
+透明 PNG [深色](examples/tide-bookends/tide-logo.png) · [反白](examples/tide-bookends/tide-logo-dark.png)
+
+矢量 SVG [深色](examples/tide-bookends/tide-logo.svg) · [反白](examples/tide-bookends/tide-logo-dark.svg)
+
 ## 快速开始
 
 ### 1. 安装技能

@@ -1,5 +1,9 @@
 # 工具与本地工作区
 
+## 平台安全区
+
+安全区配置见 [safe-zones.json](safe-zones.json)。本地 `prepare` 默认使用 `universal`，可附加 `--platform douyin` 等选择平台。使用 `python studio/safe_zone_preview.py --image <抽帧.png> --platform douyin --output <预览.png>` 检查模拟界面。`--guides` 显示工作区边框。
+
 ## 选择工具
 
 | 任务 | 优先使用 | 注意事项 |

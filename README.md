@@ -78,6 +78,8 @@ $py = 'tools/qwen-tts/.venv/Scripts/python.exe'
 
 ## 本地制作命令
 
+竖屏排版按 [平台安全区配置](references/safe-zones.json) 选择工作区。默认使用跨平台保守版，单平台可在 `prepare` 时添加 `--platform douyin` 等参数。发布前在实际应用中复核控件遮挡，详细规则见 [编导与画面](references/editorial-visual.md)。
+
 以下命令适用于已配置的潮序工作区。项目目录和集数标识应使用尚未占用的名称。创建项目后，由助手填写稿件、画面和封面配置，再继续制作。
 
 ```powershell

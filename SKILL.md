@@ -3,7 +3,7 @@ name: tide-video-production
 description: 制作和迭代潮序 TIDE 知识短视频。适用于从主题完成资料核对、口播、配音、实机演示、动效、配乐、封面和成片交付，也适用于修订已有视频。涉及本地工作区或插件时先核对实际环境。
 metadata:
   short-description: 潮序知识视频全流程制作
-  version: "1.0.4"
+  version: "1.0.6"
 ---
 
 # 潮序知识视频制作
@@ -40,6 +40,10 @@ metadata:
 
 默认使用 `studio/templates/tide-bookends/`。先生成当期封面，将同画幅封面传给 `render.mjs intro` 的 `--cover` 参数，再合成声音。片尾复用固定成片，按需从 `outro/scene.html` 重渲染。将片头、正文、片尾按顺序接入，核对画幅、封面和声音。命令及环境见工程 README。
 
+需要可视化修改模型、灯光或镜头时，使用 `studio/templates/tide-bookends/blender/projects/` 中对应画幅的 Blender 工程。按 `blender/README.md` 使用 `export.ps1`，替换当期封面并合成声音。修改镜头时序后同步检查音效。
+
 ## 平台安全区
 
 按发布平台选择 [安全区配置](references/safe-zones.json)。竖屏的字标、标题、演示重点、字幕及章节进度均放在所选区域内。背景和非关键装饰可铺满。跨平台发布默认使用 universal。交付前检查实际导出画面与平台控件遮挡，并在平台实机预览复核。配置坐标为保守起点，随设备、界面版本和文案调整。
+
+小红书全屏笔记按底部互动栏布局独立排版，使用更宽的演示区。抖音按右侧互动栏预留空间。遇到其他播放入口时，根据实际截图重新确定控件位置和裁切范围。

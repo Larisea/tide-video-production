@@ -1,0 +1,4 @@
+interface:
+  display_name: "潮序视频制作"
+  short_description: "制作、验收并迭代潮序知识短视频"
+  default_prompt: "使用潮序视频制作技能，按给定主题完成资料核对、口播、演示、配音、封面与成片。"

@@ -3,7 +3,7 @@ name: tide-video-production
 description: 制作和迭代潮序 TIDE 知识短视频。适用于从主题完成资料核对、口播、配音、实机演示、动效、配乐、封面和成片交付，也适用于修订已有视频。涉及本地工作区或插件时先核对实际环境。
 metadata:
   short-description: 潮序知识视频全流程制作
-  version: "1.0.6"
+  version: "1.0.8"
 ---
 
 # 潮序知识视频制作
@@ -38,9 +38,15 @@ metadata:
 
 ## 固定片头片尾工程
 
+默认运行 `studio/produce.py render <集号>` 时，成片自动接入 Three.js 原版潮序片头片尾。片头使用当期竖屏封面，片尾复用固定成片。正文配音时长保持不变，成片增加 6 秒片头和 8 秒片尾。`--no-bookends` 仅导出正文，`--picture` 导出正文净画面。旧项目缺少主题封面时衔接品牌底图并提示。实现见工作区 `studio/bookends.py`，素材与渲染脚本见 `studio/templates/tide-bookends/`。
+
 默认使用 `studio/templates/tide-bookends/`。先生成当期封面，将同画幅封面传给 `render.mjs intro` 的 `--cover` 参数，再合成声音。片尾复用固定成片，按需从 `outro/scene.html` 重渲染。将片头、正文、片尾按顺序接入，核对画幅、封面和声音。命令及环境见工程 README。
 
 需要可视化修改模型、灯光或镜头时，使用 `studio/templates/tide-bookends/blender/projects/` 中对应画幅的 Blender 工程。按 `blender/README.md` 使用 `export.ps1`，替换当期封面并合成声音。修改镜头时序后同步检查音效。
+
+## 重建版验收
+
+Blender 重建版须与原版按相同帧率对照构图、材质、标签和镜头速度。用户确认前保留原版作为默认交付。
 
 ## 平台安全区
 

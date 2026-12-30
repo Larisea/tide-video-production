@@ -1,0 +1,9 @@
+{
+  "style_key": "tide-blue-v6",
+  "style_name": "潮序 TIDE · 白蓝演示版",
+  "renderer": "remotion",
+  "atlas_repo": "",
+  "visual_rule": "白底，深蓝标题与字幕，亮蓝标记当前重点；中文标题 Noto Sans SC Bold，正文 Noto Sans SC，数字 Bahnschrift。",
+  "throughline": "上方展示与口播对应的实机或原理，下方独立放字幕，底部显示章节进度；片头片尾使用白蓝调色的潮汐动画。",
+  "references": ["branding/tide/blue-v6/design-system.json", "branding/tide/blue-v6/README.md"]
+}

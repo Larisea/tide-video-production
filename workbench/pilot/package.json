@@ -1,0 +1,21 @@
+{
+  "name": "remotion-oral-video",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "check": "tsc --noEmit",
+    "episode": "remotion studio src/episode-index.tsx",
+    "covers": "remotion studio src/tide-covers-index.tsx"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.550",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "typescript": "5.6.3"
+  }
+}

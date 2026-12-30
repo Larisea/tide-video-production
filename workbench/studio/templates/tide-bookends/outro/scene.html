@@ -1,0 +1,104 @@
+<!doctype html><html><head><meta charset="utf-8"><style>body{margin:0;background:#101522;overflow:hidden}canvas{display:block}</style></head><body>
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as T from 'three';
+const loadImage=url=>new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=url;});
+const brandLogo=await loadImage('../../../../branding/tide/tide-logo.png');
+const lightLogo=await loadImage('../../../../branding/tide/tide-logo-dark.png');
+const portrait=new URLSearchParams(location.search).get('layout')==='portrait';
+const W=portrait?720:1280,H=portrait?1280:720;
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setSize(W,H);renderer.setPixelRatio(1);renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.setClearColor(0x111725);
+renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.4;
+renderer.domElement.style.display='none';document.body.appendChild(renderer.domElement);
+const output=document.createElement('canvas');output.width=W;output.height=H;document.body.appendChild(output);
+const outputContext=output.getContext('2d',{alpha:false});
+const scene=new T.Scene(),camera=new T.PerspectiveCamera(37,W/H,.1,100);
+scene.add(new T.HemisphereLight(0xf4f6ff,0x28344b,2));
+function light(color,intensity,x,y,z){const l=new T.DirectionalLight(color,intensity);l.position.set(x,y,z);scene.add(l);return l;}
+const key=light(0xffffff,4,-5,8,10);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-10;key.shadow.camera.right=10;key.shadow.camera.top=10;key.shadow.camera.bottom=-10;key.shadow.bias=-.001;
+light(0x92a9ff,2,6,1,4);light(0xffffff,2,0,-4,7);
+const mat=(color,metalness=.1,roughness=.4)=>new T.MeshStandardMaterial({color,metalness,roughness});
+const ivory=mat(0xe1e4e8,.42,.27),dark=mat(0x101525,.4,.3),rubber=mat(0x050914,.05,.6),metal=mat(0x9ca9c0,.85,.2),blue=mat(0x355cf4,.2,.28);
+function box(w,h,d,r,m,x,y,z,parent=scene){const s=new T.Shape();s.moveTo(-w/2+r,-h/2);s.lineTo(w/2-r,-h/2);s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r);s.lineTo(w/2,h/2-r);s.quadraticCurveTo(w/2,h/2,w/2-r,h/2);s.lineTo(-w/2+r,h/2);s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r);s.lineTo(-w/2,-h/2+r);s.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);const bevel=Math.min(.035,w/8,h/8,d/3);const g=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:bevel,bevelThickness:bevel,curveSegments:12});const mesh=new T.Mesh(g,m);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
+function disc(radius,depth,m,x,y,z,parent=scene){const mesh=new T.Mesh(new T.CylinderGeometry(radius,radius,depth,64),m);mesh.rotation.x=Math.PI/2;mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
+function ring(r,t,m,x,y,z,parent=scene){const mesh=new T.Mesh(new T.TorusGeometry(r,t,12,96),m);mesh.position.set(x,y,z);parent.add(mesh);return mesh;}
+function label(text,w,h,x,y,z,color='#18213b',bg=null,parent=scene,size=70){const c=document.createElement('canvas');c.width=1024;c.height=Math.max(64,Math.round(1024*h/w));const ctx=c.getContext('2d');if(bg){ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);}ctx.fillStyle=color;ctx.font=`italic 800 ${Math.min(size,c.height*.77)}px Arial,Microsoft YaHei`;const measured=ctx.measureText(text).width;if(measured>c.width*.92)ctx.font=`italic 800 ${Math.min(size,c.height*.77)*c.width*.92/measured}px Arial,Microsoft YaHei`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(text,c.width/2,c.height/2);const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;const mesh=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({map:tx,transparent:!bg}));mesh.position.set(x,y,z+.07);parent.add(mesh);return mesh;}
+box(12,10,.2,.3,mat(0x121a2d),0,0,-1.2);
+box(8,4.8,.65,.3,dark,0,1,-.8);box(7.9,4.7,.15,.26,ivory,0,1,-.12);
+for(const x of [-3.65,3.65])for(const y of [-1,3]){disc(.07,.025,metal,x,y,.09);box(.07,.012,.01,.003,dark,x,y,.12);}
+disc(1.7,.22,dark,-.8,1.35,.12);ring(1.6,.07,metal,-.8,1.35,.27);ring(1.48,.035,new T.MeshBasicMaterial({color:0xe9f3ff}),-.8,1.35,.31);disc(1.43,.10,rubber,-.8,1.35,.32);
+box(2.3,1.45,.08,.12,mat(0x192238,.45,.15),-.8,1.35,.4);const logoCanvas=document.createElement('canvas');logoCanvas.width=1248;logoCanvas.height=380;logoCanvas.getContext('2d').drawImage(lightLogo,0,0,1248,380);
+const logoMap=new T.CanvasTexture(logoCanvas);logoMap.colorSpace=T.SRGBColorSpace;
+const screenLogo=new T.Mesh(new T.PlaneGeometry(1.8,.55),new T.MeshBasicMaterial({map:logoMap,transparent:true}));screenLogo.position.set(-.8,1.4,.59);scene.add(screenLogo);label('PLAY  /  CREATIVE SIGNAL',1.8,.15,-.8,.95,.51,'#a6b4ce',null,scene,45);
+label('TIDE  /  ANALOG VIDEO SYSTEM',3.7,.2,0,3.05,.1,'#24304b',null,scene,40);
+disc(.6,.16,metal,2.45,2.1,.15);const knob=disc(.46,.32,dark,2.45,2.1,.33);box(.06,.32,.02,.02,ivory,2.45,2.32,.51);
+for(let i=0;i<35;i++){const a=i/34*Math.PI*1.6-.3*Math.PI;const m=box(.015,.1,.01,.003,dark,2.45+Math.sin(a)*.72,2.1+Math.cos(a)*.72,.08);m.rotation.z=-a;}
+label('MASTER LEVEL',1.5,.16,2.45,1.17,.12,'#26324b',null,scene,65);
+for(let i=0;i<6;i++)for(let j=0;j<6;j++)disc(.025,.015,rubber,-3.2+i*.12,.65+j*.12,.10);
+disc(.23,.1,mat(0xe9ac32),-3.05,-.55,.15);label('POWER',.8,.14,-3.05,-.98,.11,'#25304a',null,scene,90);
+const buttons=[],indicators=[];
+['点赞','收藏','转发'].forEach((txt,i)=>{const x=1.28+i*.84;box(.73,1.04,.08,.08,dark,x,-.1,.12);box(.62,.92,.08,.07,metal,x,-.1,.22);const g=new T.Group();g.position.set(x,-.1,.31);scene.add(g);box(.55,.83,.12,.05,i===1?dark:ivory,0,0,0,g);label(['♥','★','➤'][i],.44,.40,0,.12,.135,i===1?'#f0f2f8':'#3158dc',null,g,600);label(txt,.42,.17,0,-.23,.135,i===1?'#f0f2f8':'#18213b',null,g,290);buttons.push(g);const led=box(.22,.025,.01,.005,rubber,x,.23,.45);indicators.push(led);});
+box(2.6,.18,.07,.06,rubber,2.1,-.92,.09);for(let i=0;i<14;i++)disc(.025,.025,mat(i<8?0xaacaf0:0x445268),.99+i*.17,-.92,.16);
+box(8.2,1.9,.8,.18,dark,0,-2.55,-.8);box(7.5,.6,.09,.10,rubber,0,-2.15,.08);label('VHS   HI-FI   STEREO',2.5,.20,-2.1,-1.88,.17,'#ccd4ec',null,scene,65);label('05',.65,.24,3.1,-1.88,.17,'#cdeb59',null,scene,260);
+for(let i=0;i<45;i++)box(.025,.12+(i%5===0?.09:0),.02,.003,metal,-3.3+i*.15,-3.2,.08);
+const tape=new T.Group();scene.add(tape);box(6.9,2.5,.25,.15,dark,0,0,0,tape);box(6.6,2.25,.06,.1,mat(0x161d2e),0,0,.27,tape);
+const reels=[];for(const x of [-2.4,2.4]){box(1.55,1.65,.04,.13,mat(0x465064,.4,.3),x,.05,.34,tape);ring(.56,.025,metal,x,.05,.41,tape);const g=new T.Group();g.position.set(x,.05,.43);tape.add(g);disc(.39,.02,ivory,0,0,0,g);disc(.14,.03,dark,0,0,.03,g);for(let i=0;i<8;i++){let a=i*Math.PI/4;disc(.045,.02,dark,Math.cos(a)*.27,Math.sin(a)*.27,.03,g);}reels.push(g);}
+box(2.75,1.7,.045,.04,metal,0,.03,.35,tape);box(2.62,1.56,.02,.01,ivory,0,.03,.41,tape);
+const art=document.createElement('canvas');art.width=1048;art.height=624;const ac=art.getContext('2d');
+ac.fillStyle='#f3f0e8';ac.fillRect(0,0,1048,624);ac.fillStyle='#19213c';ac.fillRect(0,0,1048,65);ac.fillStyle='#3185f5';ac.fillRect(0,65,1048,7);
+ac.font='24px monospace';ac.fillStyle='#e7ebfa';ac.fillText('TIDE   /   KNOWLEDGE STUDIO',30,42);ac.fillText('E-120',930,42);
+ac.strokeStyle='#a4c9ee';ac.lineWidth=2;for(let j=0;j<9;j++){ac.beginPath();for(let x=0;x<=1048;x+=8){const y=540+j*5+9*Math.sin(x/95+j*.22);if(x===0)ac.moveTo(x,y);else ac.lineTo(x,y);}ac.stroke();}
+ac.fillStyle='#aab1e1';for(let i=0;i<3;i++){ac.beginPath();ac.moveTo(640+i*55,590);ac.lineTo(850+i*55,90);ac.lineTo(890+i*55,90);ac.lineTo(680+i*55,590);ac.fill();}
+ac.fillStyle='#3185f5';ac.fillRect(34,365,475,29);ac.fillStyle='#19213c';ac.font='italic 900 90px Arial, Microsoft YaHei';ac.drawImage(brandLogo,32,220,535,163);ac.font='bold 30px Arial';ac.fillText('VHS',465,135);ac.fillRect(35,151,480,2);ac.fillRect(35,444,480,2);ac.font='20px monospace';ac.fillText('00:02:37:18     STEREO',35,490);
+function ellipse(x,y,rx,ry,fill,stroke='#222842'){ac.beginPath();ac.ellipse(x,y,rx,ry,0,0,Math.PI*2);ac.fillStyle=fill;ac.fill();ac.strokeStyle=stroke;ac.lineWidth=5;ac.stroke();}
+// The TIDE emblem uses a circular wave mark.
+ellipse(825,315,112,112,'#233b69');ellipse(825,315,94,94,'#e5effa');
+ac.save();ac.beginPath();ac.arc(825,315,84,0,Math.PI*2);ac.clip();
+ac.fillStyle='#3185f5';for(let j=0;j<5;j++){ac.beginPath();for(let x=725;x<=925;x+=3){const y=280+j*20+14*Math.sin((x-730)/30+j*.23);if(x===725)ac.moveTo(x,y);else ac.lineTo(x,y);}ac.lineTo(925,440);ac.lineTo(725,440);ac.fill();}
+ac.restore();ac.fillStyle='#233b69';ac.font='bold 23px Arial';ac.fillText('TIDE SIGNAL',747,475);
+ac.fillStyle='#3185f5';ac.fillRect(35,575,960,5);ac.fillStyle='#243050';ac.fillRect(0,604,1048,20);
+const artTexture=new T.CanvasTexture(art);artTexture.colorSpace=T.SRGBColorSpace;const artPlane=new T.Mesh(new T.PlaneGeometry(2.57,1.53),new T.MeshBasicMaterial({map:artTexture}));artPlane.position.set(0,.03,.49);tape.add(artPlane);
+// A solid pixel cursor with independently animated depth.
+const cursor=new T.Group();scene.add(cursor);const pattern=['..XX......','..XX......','..XX......','..XXXXXX..','..XXXXXXX.','XXXXXXXXX.','XXXXXXXXX.','.XXXXXXXX.','..XXXXXX..','...XXXXX..'];
+pattern.forEach((row,j)=>[...row].forEach((v,i)=>{if(v==='X'){box(.108,.108,.04,.005,dark,i*.10,j*-.10,0,cursor);box(.077,.077,.015,.003,ivory,i*.10,j*-.10,.045,cursor);}}));cursor.rotation.z=.25;
+const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+const mix=(a,b,t)=>a+(b-a)*t;
+// Continuous camera and target splines preserve velocity through intermediate poses.
+const poses=[
+ [0,[-.8,1.35,2.1],[-.8,1.35,0],0],
+ [.85,[-2.1,2.7,10.7],[0,.65,0],-.08],
+ [1.65,[3.7,2.8,6.2],[2.2,1.7,0],-.06],
+ [2.15,[3.2,1.1,4.8],[2.05,-.05,.1],.02],
+ [4.45,[2.7,.5,4.8],[2.1,-.1,.1],-.04],
+ [5.2,[1.5,1.3,11.5],[0,-1.3,0],-.03],
+ [5.85,[-1.2,-1.9,9.2],[0,-2.5,1.4],.04],
+ [7.15,[0,-2.5,4.9],[0,-2.5,1.8],0],
+ [8,[0,-2.5,4.75],[0,-2.5,1.8],0]
+];
+function samplePath(t, column){
+ let i=0;while(i<poses.length-2 && t>poses[i+1][0])i++;
+ const a=poses[i],b=poses[i+1],dt=b[0]-a[0],u=Math.max(0,Math.min(1,(t-a[0])/dt));
+ const v=(j)=>new T.Vector3(...poses[j][column]);
+ const tangent=(j)=>j===0||j===poses.length-1?new T.Vector3():v(j+1).sub(v(j-1)).multiplyScalar(1/(poses[j+1][0]-poses[j-1][0]));
+ return v(i).multiplyScalar(2*u**3-3*u*u+1).addScaledVector(tangent(i),dt*(u**3-2*u*u+u)).addScaledVector(v(i+1),-2*u**3+3*u*u).addScaledVector(tangent(i+1),dt*(u**3-u*u));
+}
+function drawScene(t){camera.position.copy(samplePath(t,1));const target=samplePath(t,2);
+ if(portrait){const fit=1.78+1.55*(1-ease(t/.85))+.88*ease((t-5.85)/1.3);camera.position.z=target.z+(camera.position.z-target.z)*fit;}let i=0;while(i<poses.length-2&&t>poses[i+1][0])i++;const roll=mix(poses[i][3],poses[i+1][3],Math.max(0,Math.min(1,(t-poses[i][0])/(poses[i+1][0]-poses[i][0]))));camera.up.set(Math.sin(roll),Math.cos(roll),0);camera.lookAt(target);
+ buttons.forEach((g,i)=>{const start=2.35+i*.72,p=ease((t-start)/.12)*(1-ease((t-start-.15)/.18));g.position.z=.31-.1*p;indicators[i].material=t>start?new T.MeshBasicMaterial({color:0x4c9cff}):rubber;});
+ const cursorKeys=[[1.98,.75,-.65,.95],[2.35,1.28,-.30,.74],[2.55,1.28,-.30,.66],[3.07,2.12,-.30,.74],[3.27,2.12,-.30,.66],[3.79,2.96,-.30,.74],[4.00,2.96,-.30,.66],[4.55,3.35,-.65,.95]];
+ let ci=0;while(ci<cursorKeys.length-2&&t>cursorKeys[ci+1][0])ci++;
+ const ca=cursorKeys[ci],cb=cursorKeys[ci+1],ck=ease((t-ca[0])/(cb[0]-ca[0]));
+ cursor.visible=t>=1.98&&t<=4.55;cursor.position.set(mix(ca[1],cb[1],ck)-.20,mix(ca[2],cb[2],ck)-.10,mix(ca[3],cb[3],ck));cursor.scale.setScalar(.62);
+ const e=ease((t-5.05)/.9);tape.position.set(0,-2.5, -1.1+e*2.9);tape.rotation.x=-.12*(1-e);tape.visible=t>5.05;reels.forEach(g=>g.rotation.z=t*.5);renderer.render(scene,camera);}
+// Integrate a short shutter interval to soften fast motion.
+window.renderFrame=(frame)=>{const center=frame/60;
+ for(let sample=0;sample<3;sample++){
+  const t=Math.max(0,Math.min(8,center+(sample-1)*.22/60));drawScene(t);
+  outputContext.globalAlpha=1/(sample+1);outputContext.drawImage(renderer.domElement,0,0,W,H);
+ }
+ outputContext.globalAlpha=1;return true;
+};
+window.renderFrame(120);window.ready=true;
+</script></body></html>

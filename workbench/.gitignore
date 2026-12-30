@@ -1,0 +1,11 @@
+.venv/
+tools/qwen-tts/.venv/
+tools/qwen-tts/模型/
+**/node_modules/
+**/__pycache__/
+pilot/public/episodes/
+studio/renders/
+studio/voice_samples/
+projects/
+*.tmp
+pilot/public/brand/body.otf

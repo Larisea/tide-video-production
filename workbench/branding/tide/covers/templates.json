@@ -1,0 +1,29 @@
+{
+  "evolution": {
+    "series": "AI 编年史",
+    "titleA": "AI 是怎么",
+    "titleB": "进化的？",
+    "deck": "从规则推理到生成模型",
+    "art": "evolution.png",
+    "theme": "dark",
+    "issue": "01"
+  },
+  "attention": {
+    "series": "机制拆解",
+    "titleA": "AI 的注意力",
+    "titleB": "到底在看什么？",
+    "deck": "看懂词语之间的连接",
+    "art": "attention.png",
+    "theme": "light",
+    "issue": "02"
+  },
+  "hallucination": {
+    "series": "模型观察",
+    "titleA": "AI 的答案",
+    "titleB": "为何会失真？",
+    "deck": "模型幻觉从何而来",
+    "art": "hallucination.png",
+    "theme": "alert",
+    "issue": "03"
+  }
+}

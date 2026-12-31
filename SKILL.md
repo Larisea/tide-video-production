@@ -3,7 +3,7 @@ name: tide-video-production
 description: 制作潮序 TIDE 中文知识短视频。用户提供主题、已有稿件或项目时，用本技能完成资料核对、口播、配音、字幕、封面、动效、片头片尾和成片验收。
 metadata:
   short-description: 潮序知识视频本地制作工作台
-  version: "2.0.0"
+  version: "2.1.0"
 ---
 
 # 潮序知识视频制作
